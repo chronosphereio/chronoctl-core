@@ -22,14 +22,16 @@ type Configv1NotifierSlackConfig struct {
 	// http config
 	HTTPConfig *Configv1NotifierHTTPConfig `json:"http_config,omitempty"`
 
-	// Your Slack webhook API URL. Required if including a `slack` object in
-	// your request body.
+	// Your Slack incoming webhook URL. Required if including a `slack` object
+	// in your request body.
 	APIURL string `json:"api_url,omitempty"`
 
-	// The channel to send notifications to.
+	// The Slack channel to send notifications to. The Cortex XCOR UI shows it
+	// as the notifier's destination.
 	Channel string `json:"channel,omitempty"`
 
-	// The user to send notifications to.
+	// Legacy incoming webhooks integration only: The Slack username to send
+	// notifications as.
 	Username string `json:"username,omitempty"`
 
 	// color

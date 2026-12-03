@@ -370,7 +370,7 @@ type ExternalConnectionListOpts struct {
 
 func (r *ExternalConnectionListOpts) registerFlags(flags *flag.FlagSet) {
 	var emptyConnectionTypes []string
-	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.")
+	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, " - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.")
 	var emptyNames []string
 	flags.StringSliceVar(&r.Names, "names", emptyNames, "Filters results by name, where any ExternalConnection with a matching name in the given list (and matches all other filters) will be returned.")
 	var emptySlugs []string
@@ -499,10 +499,31 @@ spec:
     slug: <string>
     # The name of the ExternalConnection. You can modify this value after the ExternalConnection is created.
     name: <string>
+    anthropic:
+        # An Anthropic organization Admin API key, created in Claude Console under
+        # Settings > Admin keys.
+        api_key: <string>
+    blazemeter:
+        # ID of a BlazeMeter API key, the HTTP Basic username. Not secret: reads
+        # return it as stored. A key can do whatever its BlazeMeter user can, so
+        # create it as a dedicated user with the Viewer role.
+        api_key_id: <string>
+        # Secret of the same API key, the HTTP Basic password. This field is
+        # write-only: reads return '**REDACTED**', and writing that sentinel value
+        # back preserves the stored secret.
+        api_key_secret: <string>
     blazemeter_api_monitoring:
         # BlazeMeter API Monitoring (formerly Runscope) access token (Bearer
         # token).
         access_token: <string>
+    circleci:
+        # A CircleCI personal API token, or an OAuth token at Read level.
+        api_token: <string>
+    clickhouse_cloud:
+        # ID of a ClickHouse Cloud API key, the HTTP Basic username.
+        key_id: <string>
+        # Secret of the same API key, the HTTP Basic password.
+        key_secret: <string>
     cloudflare:
         # Cloudflare API Token. Accepts User API Tokens (cfut_ prefix) and
         # Account API Tokens (cfat_ prefix).
@@ -517,6 +538,14 @@ spec:
         # Custom sub-domain of the Datadog org's web UI, e.g. "acme" for an org
         # served from "acme.datadoghq.com". Affects only UI links, never the API.
         custom_subdomain: <string>
+    fivetran:
+        # Key of a Fivetran API key, the HTTP Basic username. It identifies the
+        # key and does not authenticate without the secret.
+        api_key: <string>
+        # Secret of the same Fivetran API key, the HTTP Basic password. This field
+        # is write-only: reads return '**REDACTED**', and writing that sentinel
+        # value back preserves the stored secret.
+        api_secret: <string>
     mongodb_atlas:
         # Service Account client ID.
         client_id: <string>
@@ -548,11 +577,29 @@ spec:
         rest:
             # The PagerDuty REST API token used to authenticate note polling.
             api_key: <string>
+    salesforce:
+        # The org's My Domain host, without scheme or path, such as
+        # "acme.my.salesforce.com" or "acme--uat.sandbox.my.salesforce.com". Must
+        # end in ".my.salesforce.com".
+        my_domain_host: <string>
+        # Consumer key (OAuth client ID) of the org's External Client App.
+        consumer_key: <string>
+        # Consumer secret of the org's External Client App. This field is
+        # write-only: reads return '**REDACTED**', and writing that sentinel value
+        # back preserves the stored secret.
+        consumer_secret: <string>
     sendgrid:
         # SendGrid API key (Bearer token).
         api_key: <string>
     slack:
+        # The base URL of the Slack Web API that notifications are posted to.
+        # '/chat.postMessage' is appended if missing.
+        # Defaults to 'https://slack.com/api'. Set it only for another Slack host,
+        # such as 'https://slack-gov.com/api', or a proxy. Not an incoming webhook
+        # URL.
         api_url: <string>
+        # Required. The Slack bot token, such as 'xoxb-...', used to post with
+        # 'chat.postMessage'. The bot needs the 'chat:write' scope.
         token: <string>
     victor_ops:
         api_key: <string>
