@@ -17,10 +17,15 @@ import (
 // swagger:model configv1ExternalConnectionSlackConfig
 type Configv1ExternalConnectionSlackConfig struct {
 
-	// api url
+	// The base URL of the Slack Web API that notifications are posted to.
+	// `/chat.postMessage` is appended if missing.
+	// Defaults to `https://slack.com/api`. Set it only for another Slack host,
+	// such as `https://slack-gov.com/api`, or a proxy. Not an incoming webhook
+	// URL.
 	APIURL string `json:"api_url,omitempty"`
 
-	// token
+	// Required. The Slack bot token, such as `xoxb-...`, used to post with
+	// `chat.postMessage`. The bot needs the `chat:write` scope.
 	Token string `json:"token,omitempty"`
 }
 

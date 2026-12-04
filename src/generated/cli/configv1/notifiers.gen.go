@@ -603,12 +603,14 @@ spec:
                 # If 'true', disables validation of the server certificate.
                 insecure_skip_verify: <true|false>
     slack:
-        # Your Slack webhook API URL. Required if including a 'slack' object in
-        # your request body.
+        # Your Slack incoming webhook URL. Required if including a 'slack' object
+        # in your request body.
         api_url: <string>
-        # The channel to send notifications to.
+        # The Slack channel to send notifications to. The Cortex XCOR UI shows it
+        # as the notifier's destination.
         channel: <string>
-        # The user to send notifications to.
+        # Legacy incoming webhooks integration only: The Slack username to send
+        # notifications as.
         username: <string>
         color: <string>
         title: <string>

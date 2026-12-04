@@ -67,6 +67,24 @@ type Configv1ExternalConnection struct {
 
 	// blazemeter api monitoring
 	BlazemeterAPIMonitoring *ExternalConnectionBlazemeterAPIMonitoringConfig `json:"blazemeter_api_monitoring,omitempty"`
+
+	// circleci
+	Circleci *ExternalConnectionCircleCiConfig `json:"circleci,omitempty"`
+
+	// salesforce
+	Salesforce *ExternalConnectionSalesforceConfig `json:"salesforce,omitempty"`
+
+	// clickhouse cloud
+	ClickhouseCloud *ExternalConnectionClickHouseCloudConfig `json:"clickhouse_cloud,omitempty"`
+
+	// anthropic
+	Anthropic *ExternalConnectionAnthropicConfig `json:"anthropic,omitempty"`
+
+	// blazemeter
+	Blazemeter *ExternalConnectionBlazemeterConfig `json:"blazemeter,omitempty"`
+
+	// fivetran
+	Fivetran *ExternalConnectionFivetranConfig `json:"fivetran,omitempty"`
 }
 
 // Validate validates this configv1 external connection
@@ -122,6 +140,30 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateBlazemeterAPIMonitoring(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateCircleci(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateSalesforce(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateClickhouseCloud(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateAnthropic(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateBlazemeter(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateFivetran(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -364,6 +406,120 @@ func (m *Configv1ExternalConnection) validateBlazemeterAPIMonitoring(formats str
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateCircleci(formats strfmt.Registry) error {
+	if swag.IsZero(m.Circleci) { // not required
+		return nil
+	}
+
+	if m.Circleci != nil {
+		if err := m.Circleci.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("circleci")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("circleci")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateSalesforce(formats strfmt.Registry) error {
+	if swag.IsZero(m.Salesforce) { // not required
+		return nil
+	}
+
+	if m.Salesforce != nil {
+		if err := m.Salesforce.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("salesforce")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("salesforce")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateClickhouseCloud(formats strfmt.Registry) error {
+	if swag.IsZero(m.ClickhouseCloud) { // not required
+		return nil
+	}
+
+	if m.ClickhouseCloud != nil {
+		if err := m.ClickhouseCloud.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("clickhouse_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("clickhouse_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateAnthropic(formats strfmt.Registry) error {
+	if swag.IsZero(m.Anthropic) { // not required
+		return nil
+	}
+
+	if m.Anthropic != nil {
+		if err := m.Anthropic.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("anthropic")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("anthropic")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateBlazemeter(formats strfmt.Registry) error {
+	if swag.IsZero(m.Blazemeter) { // not required
+		return nil
+	}
+
+	if m.Blazemeter != nil {
+		if err := m.Blazemeter.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("blazemeter")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("blazemeter")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateFivetran(formats strfmt.Registry) error {
+	if swag.IsZero(m.Fivetran) { // not required
+		return nil
+	}
+
+	if m.Fivetran != nil {
+		if err := m.Fivetran.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fivetran")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fivetran")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 external connection based on the context it is used
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -417,6 +573,30 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateBlazemeterAPIMonitoring(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateCircleci(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateSalesforce(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateClickhouseCloud(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateAnthropic(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateBlazemeter(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateFivetran(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -667,6 +847,132 @@ func (m *Configv1ExternalConnection) contextValidateBlazemeterAPIMonitoring(ctx 
 				return ve.ValidateName("blazemeter_api_monitoring")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("blazemeter_api_monitoring")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateCircleci(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Circleci != nil {
+
+		if swag.IsZero(m.Circleci) { // not required
+			return nil
+		}
+
+		if err := m.Circleci.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("circleci")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("circleci")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateSalesforce(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Salesforce != nil {
+
+		if swag.IsZero(m.Salesforce) { // not required
+			return nil
+		}
+
+		if err := m.Salesforce.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("salesforce")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("salesforce")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateClickhouseCloud(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.ClickhouseCloud != nil {
+
+		if swag.IsZero(m.ClickhouseCloud) { // not required
+			return nil
+		}
+
+		if err := m.ClickhouseCloud.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("clickhouse_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("clickhouse_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateAnthropic(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Anthropic != nil {
+
+		if swag.IsZero(m.Anthropic) { // not required
+			return nil
+		}
+
+		if err := m.Anthropic.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("anthropic")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("anthropic")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateBlazemeter(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Blazemeter != nil {
+
+		if swag.IsZero(m.Blazemeter) { // not required
+			return nil
+		}
+
+		if err := m.Blazemeter.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("blazemeter")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("blazemeter")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateFivetran(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Fivetran != nil {
+
+		if swag.IsZero(m.Fivetran) { // not required
+			return nil
+		}
+
+		if err := m.Fivetran.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fivetran")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fivetran")
 			}
 			return err
 		}

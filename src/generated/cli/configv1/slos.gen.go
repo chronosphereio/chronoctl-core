@@ -364,6 +364,7 @@ type SLOListOpts struct {
 	// PageMaxSize is the maximum page size to use when making List calls.
 	PageMaxSize     int
 	CollectionSlugs []string
+	LabelMatchers   []string
 	Names           []string
 	ServiceSlugs    []string
 	Slugs           []string
@@ -372,6 +373,8 @@ type SLOListOpts struct {
 func (r *SLOListOpts) registerFlags(flags *flag.FlagSet) {
 	var emptyCollectionSlugs []string
 	flags.StringSliceVar(&r.CollectionSlugs, "collection-slugs", emptyCollectionSlugs, "")
+	var emptyLabelMatchers []string
+	flags.StringSliceVar(&r.LabelMatchers, "label-matchers", emptyLabelMatchers, "Filter returned SLOs by their labels. Each entry is `name=value` or `name!=value`, for example `team=payments` or `team!=payments`; the value may be double-quoted. `=~` and `!~` are not accepted. An SLO is returned only if every entry holds for it: `name=value` requires the SLO to carry that label with that value (it may carry other labels too), and `name!=value` excludes SLOs whose label has that value. With an empty value, `name=` matches SLOs that do not have the label and `name!=` matches SLOs that have it with any value. Unlike the other list filters, whose values are OR'd, entries here are AND'd.")
 	var emptyNames []string
 	flags.StringSliceVar(&r.Names, "names", emptyNames, "Filters results by name, where any SLO with a matching name in the given list (and matches all other filters) will be returned.")
 	var emptyServiceSlugs []string
@@ -406,6 +409,7 @@ func ListSLOs(
 			PageToken:       &nextToken,
 			PageMaxSize:     ptr.Int64(int64(pageMaxSize)),
 			CollectionSlugs: opts.CollectionSlugs,
+			LabelMatchers:   opts.LabelMatchers,
 			Names:           opts.Names,
 			ServiceSlugs:    opts.ServiceSlugs,
 			Slugs:           opts.Slugs,

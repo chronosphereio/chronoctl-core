@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+* Add `blazemeter` config to `v1/config/ExternalConnection`, which holds the ID and secret of a BlazeMeter Performance Testing API key, and the `BLAZEMETER` value to the `--connection-types` filter of `external-connections list`.
+* Add `circleci` config to `v1/config/ExternalConnection`, which holds a CircleCI personal API token or a Read-level OAuth token, and the `CIRCLECI` value to the `--connection-types` filter of `external-connections list`.
+* Add `clickhouse_cloud` config to `v1/config/ExternalConnection`, which holds the ID and secret of a ClickHouse Cloud API key.
+* Add `salesforce` config to `v1/config/ExternalConnection`, which holds a Salesforce org's My Domain host and the consumer key and secret of its External Client App.
+* Add `anthropic` config to `v1/config/ExternalConnection`, which holds an Anthropic organization Admin API key.
+* Add `fivetran` config to `v1/config/ExternalConnection`, which holds the key and secret of a Fivetran API key.
+* Add a `label_matchers` filter to listing `v1/config/SLO`, and a matching `--label-matchers` flag to `slos list`. Each entry is `name=value` or `name!=value`; all entries must hold for an SLO to be returned.
+
+### Changed
+* Update the documentation of the Slack fields of `v1/config/Notifier` and `v1/config/ExternalConnection`; no functional changes.
+
 ## v1.38.0
 
 ### Added

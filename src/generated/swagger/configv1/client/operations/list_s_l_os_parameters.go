@@ -65,6 +65,19 @@ type ListSLOsParams struct {
 	// CollectionSlugs.
 	CollectionSlugs []string
 
+	/* LabelMatchers.
+
+	     Filter returned SLOs by their labels. Each entry is `name=value` or
+	`name!=value`, for example `team=payments` or `team!=payments`; the value may be
+	double-quoted. `=~` and `!~` are not accepted. An SLO is returned only if every
+	entry holds for it: `name=value` requires the SLO to carry that label with that
+	value (it may carry other labels too), and `name!=value` excludes SLOs whose
+	label has that value. With an empty value, `name=` matches SLOs that do not have
+	the label and `name!=` matches SLOs that have it with any value. Unlike the
+	other list filters, whose values are OR'd, entries here are AND'd.
+	*/
+	LabelMatchers []string
+
 	/* Names.
 
 	   Filters results by name, where any SLO with a matching name in the given list (and matches all other filters) will be returned.
@@ -161,6 +174,17 @@ func (o *ListSLOsParams) SetCollectionSlugs(collectionSlugs []string) {
 	o.CollectionSlugs = collectionSlugs
 }
 
+// WithLabelMatchers adds the labelMatchers to the list s l os params
+func (o *ListSLOsParams) WithLabelMatchers(labelMatchers []string) *ListSLOsParams {
+	o.SetLabelMatchers(labelMatchers)
+	return o
+}
+
+// SetLabelMatchers adds the labelMatchers to the list s l os params
+func (o *ListSLOsParams) SetLabelMatchers(labelMatchers []string) {
+	o.LabelMatchers = labelMatchers
+}
+
 // WithNames adds the names to the list s l os params
 func (o *ListSLOsParams) WithNames(names []string) *ListSLOsParams {
 	o.SetNames(names)
@@ -231,6 +255,17 @@ func (o *ListSLOsParams) WriteToRequest(r runtime.ClientRequest, reg strfmt.Regi
 
 		// query array param collection_slugs
 		if err := r.SetQueryParam("collection_slugs", joinedCollectionSlugs...); err != nil {
+			return err
+		}
+	}
+
+	if o.LabelMatchers != nil {
+
+		// binding items for label_matchers
+		joinedLabelMatchers := o.bindParamLabelMatchers(reg)
+
+		// query array param label_matchers
+		if err := r.SetQueryParam("label_matchers", joinedLabelMatchers...); err != nil {
 			return err
 		}
 	}
@@ -323,6 +358,23 @@ func (o *ListSLOsParams) bindParamCollectionSlugs(formats strfmt.Registry) []str
 	collectionSlugsIS := swag.JoinByFormat(collectionSlugsIC, "multi")
 
 	return collectionSlugsIS
+}
+
+// bindParamListSLOs binds the parameter label_matchers
+func (o *ListSLOsParams) bindParamLabelMatchers(formats strfmt.Registry) []string {
+	labelMatchersIR := o.LabelMatchers
+
+	var labelMatchersIC []string
+	for _, labelMatchersIIR := range labelMatchersIR { // explode []string
+
+		labelMatchersIIV := labelMatchersIIR // string as string
+		labelMatchersIC = append(labelMatchersIC, labelMatchersIIV)
+	}
+
+	// items.CollectionFormat: "multi"
+	labelMatchersIS := swag.JoinByFormat(labelMatchersIC, "multi")
+
+	return labelMatchersIS
 }
 
 // bindParamListSLOs binds the parameter names

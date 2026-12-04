@@ -64,7 +64,8 @@ type ListExternalConnectionsParams struct {
 
 	/* ConnectionTypes.
 
-	   - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.
+	     - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.
+	- BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.
 	*/
 	ConnectionTypes []string
 
