@@ -11778,7 +11778,7 @@
           },
           {
             "collectionFormat": "multi",
-            "description": " - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.",
+            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.",
             "in": "query",
             "items": {
               "enum": [
@@ -11791,10 +11791,13 @@
                 "MONGODB_ATLAS",
                 "SENDGRID",
                 "DATADOG",
+                "SALESFORCE",
                 "BLAZEMETER",
                 "BLAZEMETER_API_MONITORING",
                 "XCOR_SLACK_APP",
-                "CIRCLECI"
+                "CIRCLECI",
+                "ANTHROPIC",
+                "FIVETRAN"
               ],
               "type": "string"
             },
