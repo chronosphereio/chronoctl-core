@@ -370,7 +370,7 @@ type ExternalConnectionListOpts struct {
 
 func (r *ExternalConnectionListOpts) registerFlags(flags *flag.FlagSet) {
 	var emptyConnectionTypes []string
-	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, " - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.")
+	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.")
 	var emptyNames []string
 	flags.StringSliceVar(&r.Names, "names", emptyNames, "Filters results by name, where any ExternalConnection with a matching name in the given list (and matches all other filters) will be returned.")
 	var emptySlugs []string
