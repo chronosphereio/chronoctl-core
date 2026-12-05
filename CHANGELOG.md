@@ -13,6 +13,8 @@
 
 ### Changed
 * Update the documentation of the Slack fields of `v1/config/Notifier` and `v1/config/ExternalConnection`; no functional changes.
+* Update the documentation of `notification_policy_slug` on `v1/config/Monitor`, which now says an omitted policy falls back to the monitor's collection or bucket; no functional changes.
+* Update the documentation of the `v1/state` label filter match strategy, which now describes how `REGEXP` and `NOT_REGEXP` matchers are anchored; no functional changes. Available to library consumers only.
 
 ## v1.38.0
 
