@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v1.39.0
+
 ### Added
 * Add `blazemeter` config to `v1/config/ExternalConnection`, which holds the ID and secret of a BlazeMeter Performance Testing API key, and the `BLAZEMETER` value to the `--connection-types` filter of `external-connections list`.
 * Add `circleci` config to `v1/config/ExternalConnection`, which holds a CircleCI personal API token or a Read-level OAuth token, and the `CIRCLECI` value to the `--connection-types` filter of `external-connections list`.
