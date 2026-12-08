@@ -370,7 +370,7 @@ type ExternalConnectionListOpts struct {
 
 func (r *ExternalConnectionListOpts) registerFlags(flags *flag.FlagSet) {
 	var emptyConnectionTypes []string
-	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.")
+	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.  - VERCEL: A Vercel access token, scoped to a team or to a full account.  - APOLLO: An Apollo GraphOS graph API key.  - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.  - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.")
 	var emptyNames []string
 	flags.StringSliceVar(&r.Names, "names", emptyNames, "Filters results by name, where any ExternalConnection with a matching name in the given list (and matches all other filters) will be returned.")
 	var emptySlugs []string
@@ -503,6 +503,13 @@ spec:
         # An Anthropic organization Admin API key, created in Claude Console under
         # Settings > Admin keys.
         api_key: <string>
+    apollo:
+        # An Apollo GraphOS graph API key, which begins with 'service:' and which
+        # an Apollo cloud integration reads the graph's metrics with. A personal
+        # or operator key is refused. This field is write-only: reads return
+        # '**REDACTED**', and writing that sentinel value back preserves the
+        # stored secret.
+        api_key: <string>
     blazemeter:
         # ID of a BlazeMeter API key, the HTTP Basic username. Not secret: reads
         # return it as stored. A key can do whatever its BlazeMeter user can, so
@@ -522,12 +529,25 @@ spec:
     clickhouse_cloud:
         # ID of a ClickHouse Cloud API key, the HTTP Basic username.
         key_id: <string>
-        # Secret of the same API key, the HTTP Basic password.
+        # Secret of the same API key, the HTTP Basic password. This field is
+        # write-only: reads return '**REDACTED**', and writing that sentinel value
+        # back preserves the stored secret.
         key_secret: <string>
     cloudflare:
         # Cloudflare API Token. Accepts User API Tokens (cfut_ prefix) and
         # Account API Tokens (cfat_ prefix).
         api_token: <string>
+    confluent_cloud:
+        # A Confluent Cloud API key id, the HTTP Basic username. It is not secret,
+        # since it authenticates only together with the key's secret, and reads
+        # back as stored.
+        api_key_id: <string>
+        # A Confluent Cloud API key secret, the HTTP Basic password. Create the key
+        # with the "Cloud resource management" scope, owned by a service account
+        # bound to the MetricsViewer role: a key scoped to a Kafka cluster is
+        # refused. This field is write-only: reads return '**REDACTED**', and
+        # writing that sentinel value back preserves the stored secret.
+        api_key_secret: <string>
     datadog:
         # Datadog API key.
         api_key: <string>
@@ -591,6 +611,19 @@ spec:
     sendgrid:
         # SendGrid API key (Bearer token).
         api_key: <string>
+    servicenow:
+        # The instance's host, without scheme or path, such as
+        # "example.service-now.com", or "example.servicenowservices.com" for a US
+        # federal instance.
+        instance_host: <string>
+        # Client ID of an OAuth client registered on the instance with the client
+        # credentials grant enabled. It identifies the client and does not
+        # authenticate without the secret.
+        client_id: <string>
+        # Client secret of the same OAuth client. This field is write-only: reads
+        # return '**REDACTED**', and writing that sentinel value back preserves
+        # the stored secret.
+        client_secret: <string>
     slack:
         # The base URL of the Slack Web API that notifications are posted to.
         # '/chat.postMessage' is appended if missing.
@@ -601,6 +634,14 @@ spec:
         # Required. The Slack bot token, such as 'xoxb-...', used to post with
         # 'chat.postMessage'. The bot needs the 'chat:write' scope.
         token: <string>
+    vercel:
+        # A Vercel access token, sent as a bearer token. Create it at
+        # vercel.com/account/tokens scoped to the team, or to your full account,
+        # not to a project. Vercel does not refresh tokens, so an expired one is
+        # replaced by a new one. This field is write-only: reads return
+        # '**REDACTED**', and writing that sentinel value back preserves the
+        # stored secret.
+        access_token: <string>
     victor_ops:
         api_key: <string>
         api_url: <string>

@@ -16,7 +16,7 @@
       "type": "object"
     },
     "LabelFilterMatchStrategy": {
-      "description": "How closely an alert's labels must correspond to the matchers.\n\n - SUBSET_MATCH: EQUAL matchers require the labels to contain all the given labels, but\nthe alert may carry more. NOT_EQUAL excludes an alert when the labels\nmatch any matcher.\n - EXACT_MATCH: EQUAL matchers require exactly the provided labels, no more or less.\nNOT_EQUAL excludes an alert only when every NOT_EQUAL matcher applies.",
+      "description": "How closely an alert's labels must correspond to the matchers. REGEXP\n(`=~`) and NOT_REGEXP (`!~`) patterns are fully anchored, as in PromQL:\n`api.*` matches `api-1` but not `my-api`.\n\n - SUBSET_MATCH: EQUAL and REGEXP matchers require the labels to contain all the given\nlabels with a matching value, but the alert may carry more. NOT_EQUAL\nand NOT_REGEXP exclude an alert when the labels match any one of them.\n - EXACT_MATCH: EQUAL and REGEXP matchers require exactly the labels they name, no more\nor less, each with a matching value, so `service=~\"api.*\"` alone also\nrequires its label set to carry no other labels. NOT_EQUAL and NOT_REGEXP\nexclude an alert only when every one of them applies.",
       "enum": [
         "SUBSET_MATCH",
         "EXACT_MATCH"
