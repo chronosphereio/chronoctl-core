@@ -2,23 +2,28 @@
 
 ## Unreleased
 
+### Added
+* Add `vercel` config to `v1/config/ExternalConnection`, which holds a Vercel access token, and the `VERCEL` value to the `--connection-types` filter of `external-connections list`.
+* Add `apollo` config to `v1/config/ExternalConnection`, which holds an Apollo GraphOS graph API key, and the `APOLLO` value to the `--connection-types` filter of `external-connections list`.
+* Add `confluent_cloud` config to `v1/config/ExternalConnection`, which holds the ID and secret of a Confluent Cloud API key, and the `CONFLUENT_CLOUD` value to the `--connection-types` filter of `external-connections list`.
+* Add the `CLICKHOUSE_CLOUD` value to the `--connection-types` filter of `external-connections list`.
+
+### Changed
+* Update the documentation of `notification_policy_slug` on `v1/config/Monitor`, the ClickHouse Cloud key secret on `v1/config/ExternalConnection`, and the label filter `match_strategy` in `v1/state`; no functional changes.
+
 ## v1.39.0
 
 ### Added
 * Add `blazemeter` config to `v1/config/ExternalConnection`, which holds the ID and secret of a BlazeMeter Performance Testing API key, and the `BLAZEMETER` value to the `--connection-types` filter of `external-connections list`.
 * Add `circleci` config to `v1/config/ExternalConnection`, which holds a CircleCI personal API token or a Read-level OAuth token, and the `CIRCLECI` value to the `--connection-types` filter of `external-connections list`.
-* Add `clickhouse_cloud` config to `v1/config/ExternalConnection`, which holds the ID and secret of a ClickHouse Cloud API key, and the `CLICKHOUSE_CLOUD` value to the `--connection-types` filter of `external-connections list`.
+* Add `clickhouse_cloud` config to `v1/config/ExternalConnection`, which holds the ID and secret of a ClickHouse Cloud API key.
 * Add `salesforce` config to `v1/config/ExternalConnection`, which holds a Salesforce org's My Domain host and the consumer key and secret of its External Client App, and the `SALESFORCE` value to the `--connection-types` filter of `external-connections list`.
 * Add `anthropic` config to `v1/config/ExternalConnection`, which holds an Anthropic organization Admin API key, and the `ANTHROPIC` value to the `--connection-types` filter of `external-connections list`.
 * Add `fivetran` config to `v1/config/ExternalConnection`, which holds the key and secret of a Fivetran API key, and the `FIVETRAN` value to the `--connection-types` filter of `external-connections list`.
-* Add `vercel` config to `v1/config/ExternalConnection`, which holds a Vercel access token, and the `VERCEL` value to the `--connection-types` filter of `external-connections list`.
-* Add `apollo` config to `v1/config/ExternalConnection`, which holds an Apollo GraphOS graph API key, and the `APOLLO` value to the `--connection-types` filter of `external-connections list`.
-* Add `confluent_cloud` config to `v1/config/ExternalConnection`, which holds the ID and secret of a Confluent Cloud API key, and the `CONFLUENT_CLOUD` value to the `--connection-types` filter of `external-connections list`.
 * Add a `label_matchers` filter to listing `v1/config/SLO`, and a matching `--label-matchers` flag to `slos list`. Each entry is `name=value` or `name!=value`; all entries must hold for an SLO to be returned.
 
 ### Changed
 * Update the documentation of the Slack fields of `v1/config/Notifier` and `v1/config/ExternalConnection`; no functional changes.
-* Update the documentation of `notification_policy_slug` on `v1/config/Monitor`, the ClickHouse Cloud key secret on `v1/config/ExternalConnection`, and the label filter `match_strategy` in `v1/state`; no functional changes.
 
 ## v1.38.0
 
