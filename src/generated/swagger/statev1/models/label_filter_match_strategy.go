@@ -14,15 +14,19 @@ import (
 	"github.com/go-openapi/validate"
 )
 
-// LabelFilterMatchStrategy How closely an alert's labels must correspond to the matchers.
+// LabelFilterMatchStrategy How closely an alert's labels must correspond to the matchers. REGEXP
+// (`=~`) and NOT_REGEXP (`!~`) patterns are fully anchored, as in PromQL:
+// `api.*` matches `api-1` but not `my-api`.
 //
-//   - SUBSET_MATCH: EQUAL matchers require the labels to contain all the given labels, but
+//   - SUBSET_MATCH: EQUAL and REGEXP matchers require the labels to contain all the given
 //
-// the alert may carry more. NOT_EQUAL excludes an alert when the labels
-// match any matcher.
-//   - EXACT_MATCH: EQUAL matchers require exactly the provided labels, no more or less.
+// labels with a matching value, but the alert may carry more. NOT_EQUAL
+// and NOT_REGEXP exclude an alert when the labels match any one of them.
+//   - EXACT_MATCH: EQUAL and REGEXP matchers require exactly the labels they name, no more
 //
-// NOT_EQUAL excludes an alert only when every NOT_EQUAL matcher applies.
+// or less, each with a matching value, so `service=~"api.*"` alone also
+// requires its label set to carry no other labels. NOT_EQUAL and NOT_REGEXP
+// exclude an alert only when every one of them applies.
 //
 // swagger:model LabelFilterMatchStrategy
 type LabelFilterMatchStrategy string

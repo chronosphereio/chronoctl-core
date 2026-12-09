@@ -68,6 +68,10 @@ type ListExternalConnectionsParams struct {
 	- BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.
 	- BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.
 	- FIVETRAN: A Fivetran REST API key and its secret.
+	- VERCEL: A Vercel access token, scoped to a team or to a full account.
+	- APOLLO: An Apollo GraphOS graph API key.
+	- CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.
+	- CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.
 	*/
 	ConnectionTypes []string
 

@@ -20,7 +20,9 @@ type ExternalConnectionClickHouseCloudConfig struct {
 	// ID of a ClickHouse Cloud API key, the HTTP Basic username.
 	KeyID string `json:"key_id,omitempty"`
 
-	// Secret of the same API key, the HTTP Basic password.
+	// Secret of the same API key, the HTTP Basic password. This field is
+	// write-only: reads return `**REDACTED**`, and writing that sentinel value
+	// back preserves the stored secret.
 	KeySecret string `json:"key_secret,omitempty"`
 }
 

@@ -85,6 +85,18 @@ type Configv1ExternalConnection struct {
 
 	// fivetran
 	Fivetran *ExternalConnectionFivetranConfig `json:"fivetran,omitempty"`
+
+	// vercel
+	Vercel *ExternalConnectionVercelConfig `json:"vercel,omitempty"`
+
+	// apollo
+	Apollo *ExternalConnectionApolloConfig `json:"apollo,omitempty"`
+
+	// confluent cloud
+	ConfluentCloud *ExternalConnectionConfluentCloudConfig `json:"confluent_cloud,omitempty"`
+
+	// servicenow
+	Servicenow *ExternalConnectionServiceNowConfig `json:"servicenow,omitempty"`
 }
 
 // Validate validates this configv1 external connection
@@ -164,6 +176,22 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateFivetran(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateVercel(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateApollo(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateConfluentCloud(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateServicenow(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -520,6 +548,82 @@ func (m *Configv1ExternalConnection) validateFivetran(formats strfmt.Registry) e
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateVercel(formats strfmt.Registry) error {
+	if swag.IsZero(m.Vercel) { // not required
+		return nil
+	}
+
+	if m.Vercel != nil {
+		if err := m.Vercel.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("vercel")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("vercel")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateApollo(formats strfmt.Registry) error {
+	if swag.IsZero(m.Apollo) { // not required
+		return nil
+	}
+
+	if m.Apollo != nil {
+		if err := m.Apollo.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("apollo")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("apollo")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateConfluentCloud(formats strfmt.Registry) error {
+	if swag.IsZero(m.ConfluentCloud) { // not required
+		return nil
+	}
+
+	if m.ConfluentCloud != nil {
+		if err := m.ConfluentCloud.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("confluent_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("confluent_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) validateServicenow(formats strfmt.Registry) error {
+	if swag.IsZero(m.Servicenow) { // not required
+		return nil
+	}
+
+	if m.Servicenow != nil {
+		if err := m.Servicenow.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("servicenow")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("servicenow")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 external connection based on the context it is used
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -597,6 +701,22 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateFivetran(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateVercel(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateApollo(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateConfluentCloud(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateServicenow(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -973,6 +1093,90 @@ func (m *Configv1ExternalConnection) contextValidateFivetran(ctx context.Context
 				return ve.ValidateName("fivetran")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("fivetran")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateVercel(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Vercel != nil {
+
+		if swag.IsZero(m.Vercel) { // not required
+			return nil
+		}
+
+		if err := m.Vercel.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("vercel")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("vercel")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateApollo(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Apollo != nil {
+
+		if swag.IsZero(m.Apollo) { // not required
+			return nil
+		}
+
+		if err := m.Apollo.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("apollo")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("apollo")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateConfluentCloud(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.ConfluentCloud != nil {
+
+		if swag.IsZero(m.ConfluentCloud) { // not required
+			return nil
+		}
+
+		if err := m.ConfluentCloud.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("confluent_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("confluent_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateServicenow(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Servicenow != nil {
+
+		if swag.IsZero(m.Servicenow) { // not required
+			return nil
+		}
+
+		if err := m.Servicenow.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("servicenow")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("servicenow")
 			}
 			return err
 		}
