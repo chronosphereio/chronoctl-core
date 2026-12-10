@@ -72,6 +72,7 @@ type ListExternalConnectionsParams struct {
 	- APOLLO: An Apollo GraphOS graph API key.
 	- CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.
 	- CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.
+	- SERVICENOW: A ServiceNow instance and an OAuth client registered on it.
 	*/
 	ConnectionTypes []string
 

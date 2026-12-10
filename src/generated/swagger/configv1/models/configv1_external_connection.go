@@ -97,6 +97,9 @@ type Configv1ExternalConnection struct {
 
 	// servicenow
 	Servicenow *ExternalConnectionServiceNowConfig `json:"servicenow,omitempty"`
+
+	// github
+	Github *ExternalConnectionGithubConfig `json:"github,omitempty"`
 }
 
 // Validate validates this configv1 external connection
@@ -192,6 +195,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateServicenow(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateGithub(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -624,6 +631,25 @@ func (m *Configv1ExternalConnection) validateServicenow(formats strfmt.Registry)
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateGithub(formats strfmt.Registry) error {
+	if swag.IsZero(m.Github) { // not required
+		return nil
+	}
+
+	if m.Github != nil {
+		if err := m.Github.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("github")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("github")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 external connection based on the context it is used
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -717,6 +743,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateServicenow(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateGithub(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1177,6 +1207,27 @@ func (m *Configv1ExternalConnection) contextValidateServicenow(ctx context.Conte
 				return ve.ValidateName("servicenow")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("servicenow")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateGithub(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Github != nil {
+
+		if swag.IsZero(m.Github) { // not required
+			return nil
+		}
+
+		if err := m.Github.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("github")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("github")
 			}
 			return err
 		}

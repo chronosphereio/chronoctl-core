@@ -1171,6 +1171,15 @@
       },
       "type": "object"
     },
+    "ExternalConnectionGithubConfig": {
+      "properties": {
+        "personal_access_token": {
+          "description": "A GitHub personal access token (classic), sent as a Bearer token to\napi.github.com. This field is write-only: reads return `**REDACTED**`,\nand writing that sentinel value back preserves the stored token.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ExternalConnectionMongoDbAtlasConfig": {
       "properties": {
         "client_id": {
@@ -4899,6 +4908,9 @@
         },
         "servicenow": {
           "$ref": "#/definitions/ExternalConnectionServiceNowConfig"
+        },
+        "github": {
+          "$ref": "#/definitions/ExternalConnectionGithubConfig"
         }
       },
       "type": "object"
@@ -11838,7 +11850,7 @@
           },
           {
             "collectionFormat": "multi",
-            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.\n - VERCEL: A Vercel access token, scoped to a team or to a full account.\n - APOLLO: An Apollo GraphOS graph API key.\n - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.\n - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.",
+            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.\n - VERCEL: A Vercel access token, scoped to a team or to a full account.\n - APOLLO: An Apollo GraphOS graph API key.\n - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.\n - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.\n - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.",
             "in": "query",
             "items": {
               "enum": [
@@ -11861,7 +11873,8 @@
                 "VERCEL",
                 "APOLLO",
                 "CONFLUENT_CLOUD",
-                "CLICKHOUSE_CLOUD"
+                "CLICKHOUSE_CLOUD",
+                "SERVICENOW"
               ],
               "type": "string"
             },
