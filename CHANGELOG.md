@@ -7,6 +7,8 @@
 * Add `apollo` config to `v1/config/ExternalConnection`, which holds an Apollo GraphOS graph API key, and the `APOLLO` value to the `--connection-types` filter of `external-connections list`.
 * Add `confluent_cloud` config to `v1/config/ExternalConnection`, which holds the ID and secret of a Confluent Cloud API key, and the `CONFLUENT_CLOUD` value to the `--connection-types` filter of `external-connections list`.
 * Add the `CLICKHOUSE_CLOUD` value to the `--connection-types` filter of `external-connections list`.
+* Add `servicenow` config to `v1/config/ExternalConnection`, which holds a ServiceNow instance host and the ID and secret of an OAuth client registered on it, and the `SERVICENOW` value to the `--connection-types` filter of `external-connections list`.
+* Add `mute_status` and `monitor_severity` filters to `v1/state` monitor statuses. Available to library consumers only.
 
 ### Changed
 * Update the documentation of `notification_policy_slug` on `v1/config/Monitor`, the ClickHouse Cloud key secret on `v1/config/ExternalConnection`, and the label filter `match_strategy` in `v1/state`; no functional changes.
