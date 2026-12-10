@@ -42,6 +42,12 @@ type Statev1ListMonitorStatusesRequest struct {
 
 	// Include each monitor's firing signals.
 	IncludeSignals bool `json:"include_signals,omitempty"`
+
+	// mute status
+	MuteStatus Datav1MuteStatus `json:"mute_status,omitempty"`
+
+	// monitor severity
+	MonitorSeverity Datav1Severity `json:"monitor_severity,omitempty"`
 }
 
 // Validate validates this statev1 list monitor statuses request
@@ -53,6 +59,14 @@ func (m *Statev1ListMonitorStatusesRequest) Validate(formats strfmt.Registry) er
 	}
 
 	if err := m.validateSeverity(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateMuteStatus(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateMonitorSeverity(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -105,6 +119,40 @@ func (m *Statev1ListMonitorStatusesRequest) validateSeverity(formats strfmt.Regi
 	return nil
 }
 
+func (m *Statev1ListMonitorStatusesRequest) validateMuteStatus(formats strfmt.Registry) error {
+	if swag.IsZero(m.MuteStatus) { // not required
+		return nil
+	}
+
+	if err := m.MuteStatus.Validate(formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("mute_status")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("mute_status")
+		}
+		return err
+	}
+
+	return nil
+}
+
+func (m *Statev1ListMonitorStatusesRequest) validateMonitorSeverity(formats strfmt.Registry) error {
+	if swag.IsZero(m.MonitorSeverity) { // not required
+		return nil
+	}
+
+	if err := m.MonitorSeverity.Validate(formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("monitor_severity")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("monitor_severity")
+		}
+		return err
+	}
+
+	return nil
+}
+
 // ContextValidate validate this statev1 list monitor statuses request based on the context it is used
 func (m *Statev1ListMonitorStatusesRequest) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -114,6 +162,14 @@ func (m *Statev1ListMonitorStatusesRequest) ContextValidate(ctx context.Context,
 	}
 
 	if err := m.contextValidateSeverity(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateMuteStatus(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateMonitorSeverity(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -159,6 +215,42 @@ func (m *Statev1ListMonitorStatusesRequest) contextValidateSeverity(ctx context.
 			return ve.ValidateName("severity")
 		} else if ce, ok := err.(*errors.CompositeError); ok {
 			return ce.ValidateName("severity")
+		}
+		return err
+	}
+
+	return nil
+}
+
+func (m *Statev1ListMonitorStatusesRequest) contextValidateMuteStatus(ctx context.Context, formats strfmt.Registry) error {
+
+	if swag.IsZero(m.MuteStatus) { // not required
+		return nil
+	}
+
+	if err := m.MuteStatus.ContextValidate(ctx, formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("mute_status")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("mute_status")
+		}
+		return err
+	}
+
+	return nil
+}
+
+func (m *Statev1ListMonitorStatusesRequest) contextValidateMonitorSeverity(ctx context.Context, formats strfmt.Registry) error {
+
+	if swag.IsZero(m.MonitorSeverity) { // not required
+		return nil
+	}
+
+	if err := m.MonitorSeverity.ContextValidate(ctx, formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("monitor_severity")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("monitor_severity")
 		}
 		return err
 	}

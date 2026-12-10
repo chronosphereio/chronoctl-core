@@ -152,6 +152,14 @@
       },
       "type": "object"
     },
+    "datav1MuteStatus": {
+      "description": "Whether notifications for an alert are currently muted.",
+      "enum": [
+        "MUTED",
+        "NOT_MUTED"
+      ],
+      "type": "string"
+    },
     "datav1Severity": {
       "description": "The severity an alert fired at.",
       "enum": [
@@ -224,6 +232,12 @@
         "include_signals": {
           "description": "Include each monitor's firing signals.",
           "type": "boolean"
+        },
+        "mute_status": {
+          "$ref": "#/definitions/datav1MuteStatus"
+        },
+        "monitor_severity": {
+          "$ref": "#/definitions/datav1Severity"
         }
       },
       "type": "object"
