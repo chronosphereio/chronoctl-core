@@ -100,6 +100,9 @@ type Configv1ExternalConnection struct {
 
 	// github
 	Github *ExternalConnectionGithubConfig `json:"github,omitempty"`
+
+	// temporal cloud
+	TemporalCloud *ExternalConnectionTemporalCloudConfig `json:"temporal_cloud,omitempty"`
 }
 
 // Validate validates this configv1 external connection
@@ -199,6 +202,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateGithub(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateTemporalCloud(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -650,6 +657,25 @@ func (m *Configv1ExternalConnection) validateGithub(formats strfmt.Registry) err
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateTemporalCloud(formats strfmt.Registry) error {
+	if swag.IsZero(m.TemporalCloud) { // not required
+		return nil
+	}
+
+	if m.TemporalCloud != nil {
+		if err := m.TemporalCloud.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("temporal_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("temporal_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 external connection based on the context it is used
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -747,6 +773,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateGithub(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateTemporalCloud(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1228,6 +1258,27 @@ func (m *Configv1ExternalConnection) contextValidateGithub(ctx context.Context, 
 				return ve.ValidateName("github")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("github")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateTemporalCloud(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.TemporalCloud != nil {
+
+		if swag.IsZero(m.TemporalCloud) { // not required
+			return nil
+		}
+
+		if err := m.TemporalCloud.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("temporal_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("temporal_cloud")
 			}
 			return err
 		}
