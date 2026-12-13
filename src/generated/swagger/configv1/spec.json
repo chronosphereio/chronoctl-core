@@ -1180,6 +1180,15 @@
       },
       "type": "object"
     },
+    "ExternalConnectionGitlabConfig": {
+      "properties": {
+        "access_token": {
+          "description": "A GitLab.com personal, project, group or service-account access token\nwith the read_api scope, held by a user with at least the Reporter role\non every group and project the integration reads. Sent as the\nPRIVATE-TOKEN header to gitlab.com. This field is write-only: reads\nreturn `**REDACTED**`, and writing that sentinel value back preserves\nthe stored token.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ExternalConnectionMongoDbAtlasConfig": {
       "properties": {
         "client_id": {
@@ -4911,6 +4920,9 @@
         },
         "github": {
           "$ref": "#/definitions/ExternalConnectionGithubConfig"
+        },
+        "gitlab": {
+          "$ref": "#/definitions/ExternalConnectionGitlabConfig"
         }
       },
       "type": "object"
@@ -11850,7 +11862,7 @@
           },
           {
             "collectionFormat": "multi",
-            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.\n - VERCEL: A Vercel access token, scoped to a team or to a full account.\n - APOLLO: An Apollo GraphOS graph API key.\n - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.\n - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.\n - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.",
+            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - GITHUB: GitHub REST API credentials.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.\n - VERCEL: A Vercel access token, scoped to a team or to a full account.\n - APOLLO: An Apollo GraphOS graph API key.\n - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.\n - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.\n - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.",
             "in": "query",
             "items": {
               "enum": [
@@ -11864,6 +11876,7 @@
                 "SENDGRID",
                 "DATADOG",
                 "SALESFORCE",
+                "GITHUB",
                 "BLAZEMETER",
                 "BLAZEMETER_API_MONITORING",
                 "XCOR_SLACK_APP",

@@ -100,6 +100,9 @@ type Configv1ExternalConnection struct {
 
 	// github
 	Github *ExternalConnectionGithubConfig `json:"github,omitempty"`
+
+	// gitlab
+	Gitlab *ExternalConnectionGitlabConfig `json:"gitlab,omitempty"`
 }
 
 // Validate validates this configv1 external connection
@@ -199,6 +202,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateGithub(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateGitlab(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -650,6 +657,25 @@ func (m *Configv1ExternalConnection) validateGithub(formats strfmt.Registry) err
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateGitlab(formats strfmt.Registry) error {
+	if swag.IsZero(m.Gitlab) { // not required
+		return nil
+	}
+
+	if m.Gitlab != nil {
+		if err := m.Gitlab.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("gitlab")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("gitlab")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 external connection based on the context it is used
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -747,6 +773,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateGithub(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateGitlab(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1228,6 +1258,27 @@ func (m *Configv1ExternalConnection) contextValidateGithub(ctx context.Context, 
 				return ve.ValidateName("github")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("github")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateGitlab(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Gitlab != nil {
+
+		if swag.IsZero(m.Gitlab) { // not required
+			return nil
+		}
+
+		if err := m.Gitlab.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("gitlab")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("gitlab")
 			}
 			return err
 		}

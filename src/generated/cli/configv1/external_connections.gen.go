@@ -370,7 +370,7 @@ type ExternalConnectionListOpts struct {
 
 func (r *ExternalConnectionListOpts) registerFlags(flags *flag.FlagSet) {
 	var emptyConnectionTypes []string
-	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.  - VERCEL: A Vercel access token, scoped to a team or to a full account.  - APOLLO: An Apollo GraphOS graph API key.  - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.  - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.  - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.")
+	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - GITHUB: GitHub REST API credentials.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.  - VERCEL: A Vercel access token, scoped to a team or to a full account.  - APOLLO: An Apollo GraphOS graph API key.  - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.  - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.  - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.")
 	var emptyNames []string
 	flags.StringSliceVar(&r.Names, "names", emptyNames, "Filters results by name, where any ExternalConnection with a matching name in the given list (and matches all other filters) will be returned.")
 	var emptySlugs []string
@@ -571,6 +571,14 @@ spec:
         # api.github.com. This field is write-only: reads return '**REDACTED**',
         # and writing that sentinel value back preserves the stored token.
         personal_access_token: <string>
+    gitlab:
+        # A GitLab.com personal, project, group or service-account access token
+        # with the read_api scope, held by a user with at least the Reporter role
+        # on every group and project the integration reads. Sent as the
+        # PRIVATE-TOKEN header to gitlab.com. This field is write-only: reads
+        # return '**REDACTED**', and writing that sentinel value back preserves
+        # the stored token.
+        access_token: <string>
     mongodb_atlas:
         # Service Account client ID.
         client_id: <string>
