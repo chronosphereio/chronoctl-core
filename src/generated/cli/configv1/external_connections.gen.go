@@ -571,6 +571,14 @@ spec:
         # api.github.com. This field is write-only: reads return '**REDACTED**',
         # and writing that sentinel value back preserves the stored token.
         personal_access_token: <string>
+    gitlab:
+        # A GitLab.com personal, project, group or service-account access token
+        # with the read_api scope, held by a user with at least the Reporter role
+        # on every group and project the integration reads. Sent as the
+        # PRIVATE-TOKEN header to gitlab.com. This field is write-only: reads
+        # return '**REDACTED**', and writing that sentinel value back preserves
+        # the stored token.
+        access_token: <string>
     mongodb_atlas:
         # Service Account client ID.
         client_id: <string>

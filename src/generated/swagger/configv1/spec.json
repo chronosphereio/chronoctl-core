@@ -1180,6 +1180,15 @@
       },
       "type": "object"
     },
+    "ExternalConnectionGitlabConfig": {
+      "properties": {
+        "access_token": {
+          "description": "A GitLab.com personal, project, group or service-account access token\nwith the read_api scope, held by a user with at least the Reporter role\non every group and project the integration reads. Sent as the\nPRIVATE-TOKEN header to gitlab.com. This field is write-only: reads\nreturn `**REDACTED**`, and writing that sentinel value back preserves\nthe stored token.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ExternalConnectionMongoDbAtlasConfig": {
       "properties": {
         "client_id": {
@@ -4920,6 +4929,9 @@
         },
         "github": {
           "$ref": "#/definitions/ExternalConnectionGithubConfig"
+        },
+        "gitlab": {
+          "$ref": "#/definitions/ExternalConnectionGitlabConfig"
         },
         "temporal_cloud": {
           "$ref": "#/definitions/ExternalConnectionTemporalCloudConfig"
