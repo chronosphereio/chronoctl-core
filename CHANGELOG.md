@@ -11,10 +11,17 @@
 * Add `gitlab` config to `v1/config/ExternalConnection`, which holds a GitLab.com personal, project, group or service-account access token with the `read_api` scope.
 * Add `github` config to `v1/config/ExternalConnection`, which holds a GitHub personal access token (classic), and the `GITHUB` value to the `--connection-types` filter of `external-connections list`.
 * Add `fastly` config to `v1/config/ExternalConnection`, which holds a Fastly API token.
+* Add `temporal_cloud` config to `v1/config/ExternalConnection`, which holds a Temporal Cloud API key.
+* Add the `GITLAB` and `FASTLY` values to the `--connection-types` filter of `external-connections list`.
+* Add output-only `source_system` to `v1/config/SLO`, recording the system an SLO came from, such as Terraform, Chronoctl, the UI or the API.
+* Add listing the muting rules that apply to each monitor to `unstable/state`. Available to library consumers only.
 * Add `mute_status` and `monitor_severity` filters to `v1/state` monitor statuses. Available to library consumers only.
 
 ### Changed
 * Update the documentation of `notification_policy_slug` on `v1/config/Monitor`, the ClickHouse Cloud key secret on `v1/config/ExternalConnection`, and the label filter `match_strategy` in `v1/state`; no functional changes.
+
+### Removed
+* Remove the deprecated `series` on `unstable/state` monitor status signal statuses and the `include_series_statuses` query parameter on the monitor status list endpoint. Available to library consumers only.
 
 ## v1.39.0
 
