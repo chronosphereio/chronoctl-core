@@ -10,6 +10,7 @@
 * Add `servicenow` config to `v1/config/ExternalConnection`, which holds a ServiceNow instance host and the ID and secret of an OAuth client registered on it, and the `SERVICENOW` value to the `--connection-types` filter of `external-connections list`.
 * Add `gitlab` config to `v1/config/ExternalConnection`, which holds a GitLab.com personal, project, group or service-account access token with the `read_api` scope.
 * Add `github` config to `v1/config/ExternalConnection`, which holds a GitHub personal access token (classic), and the `GITHUB` value to the `--connection-types` filter of `external-connections list`.
+* Add `fastly` config to `v1/config/ExternalConnection`, which holds a Fastly API token.
 * Add `mute_status` and `monitor_severity` filters to `v1/state` monitor statuses. Available to library consumers only.
 
 ### Changed
