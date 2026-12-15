@@ -558,6 +558,13 @@ spec:
         # Custom sub-domain of the Datadog org's web UI, e.g. "acme" for an org
         # served from "acme.datadoghq.com". Affects only UI links, never the API.
         custom_subdomain: <string>
+    fastly:
+        # A Fastly API token with the global:read or global scope, sent as the
+        # Fastly-Key header to api.fastly.com and rt.fastly.com. A token whose
+        # service access names a subset of services sees only those. This field
+        # is write-only: reads return '**REDACTED**', and writing that sentinel
+        # value back preserves the stored token.
+        api_token: <string>
     fivetran:
         # Key of a Fivetran API key, the HTTP Basic username. It identifies the
         # key and does not authenticate without the secret.
@@ -647,13 +654,6 @@ spec:
         # Required. The Slack bot token, such as 'xoxb-...', used to post with
         # 'chat.postMessage'. The bot needs the 'chat:write' scope.
         token: <string>
-    temporal_cloud:
-        # A Temporal Cloud API key, sent as a bearer token. It reads what its
-        # identity can: metrics need a Service Account with the Metrics Read-Only
-        # role, and audit logs need the Global Administrator or Account Owner
-        # role. This field is write-only: reads return '**REDACTED**', and writing
-        # that sentinel value back preserves the stored secret.
-        api_key: <string>
     vercel:
         # A Vercel access token, sent as a bearer token. Create it at
         # vercel.com/account/tokens scoped to the team, or to your full account,
