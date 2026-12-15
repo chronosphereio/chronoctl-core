@@ -65,6 +65,7 @@ type ListExternalConnectionsParams struct {
 	/* ConnectionTypes.
 
 	    - SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.
+	- GITHUB: GitHub REST API credentials.
 	- BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.
 	- BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.
 	- FIVETRAN: A Fivetran REST API key and its secret.
