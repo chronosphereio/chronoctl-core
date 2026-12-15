@@ -29,9 +29,6 @@ type MonitorStatusSignalStatus struct {
 	// Signal labels.
 	SignalLabels []*CommonLabel `json:"signal_labels"`
 
-	// This field is deprecated.
-	Series []*SignalStatusSeriesStatus `json:"series"`
-
 	// When the signal started firing: the earliest among its firing severities.
 	// Format: date-time
 	StartedAt strfmt.DateTime `json:"started_at,omitempty"`
@@ -46,10 +43,6 @@ func (m *MonitorStatusSignalStatus) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateSignalLabels(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateSeries(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -106,32 +99,6 @@ func (m *MonitorStatusSignalStatus) validateSignalLabels(formats strfmt.Registry
 	return nil
 }
 
-func (m *MonitorStatusSignalStatus) validateSeries(formats strfmt.Registry) error {
-	if swag.IsZero(m.Series) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.Series); i++ {
-		if swag.IsZero(m.Series[i]) { // not required
-			continue
-		}
-
-		if m.Series[i] != nil {
-			if err := m.Series[i].Validate(formats); err != nil {
-				if ve, ok := err.(*errors.Validation); ok {
-					return ve.ValidateName("series" + "." + strconv.Itoa(i))
-				} else if ce, ok := err.(*errors.CompositeError); ok {
-					return ce.ValidateName("series" + "." + strconv.Itoa(i))
-				}
-				return err
-			}
-		}
-
-	}
-
-	return nil
-}
-
 func (m *MonitorStatusSignalStatus) validateStartedAt(formats strfmt.Registry) error {
 	if swag.IsZero(m.StartedAt) { // not required
 		return nil
@@ -153,10 +120,6 @@ func (m *MonitorStatusSignalStatus) ContextValidate(ctx context.Context, formats
 	}
 
 	if err := m.contextValidateSignalLabels(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.contextValidateSeries(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -199,31 +162,6 @@ func (m *MonitorStatusSignalStatus) contextValidateSignalLabels(ctx context.Cont
 					return ve.ValidateName("signal_labels" + "." + strconv.Itoa(i))
 				} else if ce, ok := err.(*errors.CompositeError); ok {
 					return ce.ValidateName("signal_labels" + "." + strconv.Itoa(i))
-				}
-				return err
-			}
-		}
-
-	}
-
-	return nil
-}
-
-func (m *MonitorStatusSignalStatus) contextValidateSeries(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.Series); i++ {
-
-		if m.Series[i] != nil {
-
-			if swag.IsZero(m.Series[i]) { // not required
-				return nil
-			}
-
-			if err := m.Series[i].ContextValidate(ctx, formats); err != nil {
-				if ve, ok := err.(*errors.Validation); ok {
-					return ve.ValidateName("series" + "." + strconv.Itoa(i))
-				} else if ce, ok := err.(*errors.CompositeError); ok {
-					return ce.ValidateName("series" + "." + strconv.Itoa(i))
 				}
 				return err
 			}

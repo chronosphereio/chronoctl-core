@@ -3,6 +3,23 @@
     "application/json"
   ],
   "definitions": {
+    "LabelMatcherMatcherType": {
+      "enum": [
+        "EXACT",
+        "REGEX",
+        "NOT_EXACT",
+        "NOT_REGEXP"
+      ],
+      "type": "string"
+    },
+    "MonitorMutingRuleApplicability": {
+      "description": " - FULL: Every alert the monitor can produce matches the rule, judged from the\nmonitor's configuration.\n - PARTIAL: The rule could mute some of the monitor's alerts, depending on data.",
+      "enum": [
+        "FULL",
+        "PARTIAL"
+      ],
+      "type": "string"
+    },
     "MonitorStatusSignalStatus": {
       "properties": {
         "state": {
@@ -18,13 +35,6 @@
           },
           "type": "array"
         },
-        "series": {
-          "description": "This field is deprecated.",
-          "items": {
-            "$ref": "#/definitions/SignalStatusSeriesStatus"
-          },
-          "type": "array"
-        },
         "started_at": {
           "description": "When the signal started firing: the earliest among its firing severities.",
           "format": "date-time",
@@ -33,25 +43,66 @@
       },
       "type": "object"
     },
-    "SignalStatusSeriesStatus": {
-      "description": "This message is deprecated.",
+    "MutingRuleRecurrence": {
+      "description": "Recurrence makes a muting rule mute on a repeating weekly schedule rather\nthan continuously.\n",
       "properties": {
-        "state": {
-          "$ref": "#/definitions/stateunstableAlertingState"
-        },
-        "severity": {
+        "timezone": {
+          "description": "Required. The timezone the time ranges are interpreted in, as an IANA name\nsuch as `\"America/New_York\"`. Ranges are matched against wall-clock time in\nthis zone, so they keep their local meaning across daylight saving changes.",
           "type": "string"
         },
-        "labels": {
-          "description": "Series labels.",
+        "weekly_schedule": {
+          "$ref": "#/definitions/RecurrenceWeeklySchedule"
+        }
+      },
+      "type": "object"
+    },
+    "MutingRuleRecurrenceTimeRange": {
+      "properties": {
+        "start_hh_mm": {
+          "description": "Start time in the format `\"\u003chour\u003e:\u003cminute\u003e\"`. For example, `\"22:00\"`.",
+          "type": "string"
+        },
+        "end_hh_mm": {
+          "description": "End time in the format `\"\u003chour\u003e:\u003cminute\u003e\"`. For example, `\"06:00\"`.\nUse `\"24:00\"` for the end of the day: a window that crosses midnight is\nexpressed as one range ending at `\"24:00\"` and another on the following\nday starting at `\"00:00\"`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RecurrenceDaySchedule": {
+      "properties": {
+        "ranges": {
+          "description": "The time ranges during which the rule mutes on this day. Ranges must not\noverlap.",
           "items": {
-            "$ref": "#/definitions/commonLabel"
+            "$ref": "#/definitions/MutingRuleRecurrenceTimeRange"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "RecurrenceWeeklySchedule": {
+      "properties": {
+        "monday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
         },
-        "started_at": {
-          "format": "date-time",
-          "type": "string"
+        "tuesday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
+        },
+        "wednesday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
+        },
+        "thursday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
+        },
+        "friday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
+        },
+        "saturday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
+        },
+        "sunday": {
+          "$ref": "#/definitions/RecurrenceDaySchedule"
         }
       },
       "type": "object"
@@ -137,6 +188,65 @@
       },
       "type": "object"
     },
+    "configv1MutingRule": {
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "label_matchers": {
+          "description": "Required. Specifies which series are silenced by the muting rule. Alerting\nseries must match all muting rule matchers to be silenced. You can't update this\nvalue. Updates must specify the original value.",
+          "items": {
+            "$ref": "#/definitions/configv1MutingRuleLabelMatcher"
+          },
+          "type": "array"
+        },
+        "starts_at": {
+          "description": "Required. Timestamp of when the muting rule becomes active. You can't update\nthis value. Updates must specify the original value.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "ends_at": {
+          "description": "Required. Timestamp of when the muting rule stops being active. On a\nrecurring rule this bounds the recurrence as a whole rather than any one\noccurrence.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "comment": {
+          "description": "Descriptive comment that explains why the muting rule was created.",
+          "type": "string"
+        },
+        "recurrence": {
+          "$ref": "#/definitions/MutingRuleRecurrence"
+        }
+      },
+      "type": "object"
+    },
+    "configv1MutingRuleLabelMatcher": {
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/LabelMatcherMatcherType"
+        },
+        "name": {
+          "description": "Required. Always matches against an exact label name.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Required. Matches against a label value based on the configured type.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "datav1Severity": {
       "description": "The severity an alert fired at.",
       "enum": [
@@ -163,6 +273,18 @@
       },
       "type": "object"
     },
+    "stateunstableListMonitorMutingRulesResponse": {
+      "properties": {
+        "monitors": {
+          "description": "One per distinct requested slug, in request order.",
+          "items": {
+            "$ref": "#/definitions/stateunstableMonitorMutingRules"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "stateunstableListMonitorStatusesResponse": {
       "properties": {
         "monitor_statuses": {
@@ -180,6 +302,49 @@
           "description": "Every recipient reachable from the monitor's notification policy at the\nseverity, using the policy's default routes and then every override route,\neach listed once. Override label matchers are not applied. Empty when the\nmonitor has no notification policy.",
           "items": {
             "$ref": "#/definitions/stateunstableTestNotificationRecipient"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "stateunstableMonitorMutingRule": {
+      "properties": {
+        "muting_rule": {
+          "$ref": "#/definitions/configv1MutingRule"
+        },
+        "applicability": {
+          "$ref": "#/definitions/MonitorMutingRuleApplicability"
+        },
+        "currently_muting": {
+          "description": "Inside its window and, if it recurs, inside an occurrence.",
+          "type": "boolean"
+        },
+        "current_occurrence_ends_at": {
+          "description": "End of the occurrence in progress; unset when not currently muting.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "muting_firing_monitor": {
+          "description": "True when the monitor is firing, every firing alert is muted, and this\nrule is among the rules muting them. False when any firing alert is not\nmuted, even if this rule mutes some of them.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "stateunstableMonitorMutingRules": {
+      "properties": {
+        "monitor_slug": {
+          "type": "string"
+        },
+        "is_fully_muted": {
+          "description": "True when a FULL rule is muting right now (inside its window and, if it\nrecurs, inside an occurrence). Same meaning as the UI banner.",
+          "type": "boolean"
+        },
+        "muting_rules": {
+          "description": "FULL first, then by when the rule stops muting, then by slug.",
+          "items": {
+            "$ref": "#/definitions/stateunstableMonitorMutingRule"
           },
           "type": "array"
         }
@@ -268,6 +433,41 @@
         ]
       }
     },
+    "/api/unstable/state/monitor-muting-rules": {
+      "get": {
+        "description": "Lists the muting rules that apply to each monitor. Rules are judged from the\nmonitor's configuration, so the answer does not depend on the monitor firing;\nrules muting the monitor right now are included too. Limits:\n- PARTIAL means the rule could mute, judged from configuration alone; it may\n  never match a real alert.\n- muting_firing_monitor is only true when every firing alert is muted.\n- Graphite, logging and unparseable queries have no known series labels, so\n  any matcher on a series label makes the rule PARTIAL.\n- Labels starting with `__` are treated as data-dependent, so a rule\n  matching on them is at best PARTIAL.\n- Rules that have not started are returned with currently_muting false;\n  expired rules are not returned.\n- Rules match monitors by labels; a rule matching a monitor's name stops\n  matching when the monitor is renamed.",
+        "operationId": "ListMonitorMutingRules",
+        "parameters": [
+          {
+            "collectionFormat": "multi",
+            "description": "1 to 100 distinct, non-empty monitor slugs. Duplicates are ignored. An\nunknown slug fails the whole request with NotFound naming it.",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "monitor_slugs",
+            "type": "array"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/stateunstableListMonitorMutingRulesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/apiError"
+            }
+          }
+        },
+        "tags": [
+          "StateUnstable"
+        ]
+      }
+    },
     "/api/unstable/state/monitors-statuses": {
       "get": {
         "operationId": "ListMonitorStatuses",
@@ -303,15 +503,8 @@
             "type": "array"
           },
           {
-            "description": "include_signal_statuses must be true for include_series_statuses to be true.",
             "in": "query",
             "name": "include_signal_statuses",
-            "type": "boolean"
-          },
-          {
-            "description": "include_signal_statuses must be true for include_series_statuses to be true.\nThis field is deprecated.",
-            "in": "query",
-            "name": "include_series_statuses",
             "type": "boolean"
           },
           {
