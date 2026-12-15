@@ -104,6 +104,9 @@ type Configv1ExternalConnection struct {
 	// gitlab
 	Gitlab *ExternalConnectionGitlabConfig `json:"gitlab,omitempty"`
 
+	// temporal cloud
+	TemporalCloud *ExternalConnectionTemporalCloudConfig `json:"temporal_cloud,omitempty"`
+
 	// fastly
 	Fastly *ExternalConnectionFastlyConfig `json:"fastly,omitempty"`
 }
@@ -209,6 +212,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateGitlab(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateTemporalCloud(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -683,6 +690,25 @@ func (m *Configv1ExternalConnection) validateGitlab(formats strfmt.Registry) err
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateTemporalCloud(formats strfmt.Registry) error {
+	if swag.IsZero(m.TemporalCloud) { // not required
+		return nil
+	}
+
+	if m.TemporalCloud != nil {
+		if err := m.TemporalCloud.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("temporal_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("temporal_cloud")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *Configv1ExternalConnection) validateFastly(formats strfmt.Registry) error {
 	if swag.IsZero(m.Fastly) { // not required
 		return nil
@@ -803,6 +829,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateGitlab(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateTemporalCloud(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1309,6 +1339,27 @@ func (m *Configv1ExternalConnection) contextValidateGitlab(ctx context.Context, 
 				return ve.ValidateName("gitlab")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("gitlab")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateTemporalCloud(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.TemporalCloud != nil {
+
+		if swag.IsZero(m.TemporalCloud) { // not required
+			return nil
+		}
+
+		if err := m.TemporalCloud.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("temporal_cloud")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("temporal_cloud")
 			}
 			return err
 		}

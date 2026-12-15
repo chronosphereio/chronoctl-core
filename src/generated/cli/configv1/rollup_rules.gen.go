@@ -598,7 +598,7 @@ spec:
     # Must keep this around for backwards compatibility because terraform will
     # still send this key w/ a null value.
     label_replace: null
-    #  - CUMULATIVE_COUNTER: Alias of COUNTER.
+    # - CUMULATIVE_COUNTER: Alias of COUNTER.
     #  - DELTA_COUNTER: Alias of DELTA.
     metric_type: <COUNTER|GAUGE|DELTA|DISTRIBUTION|CUMULATIVE_EXPONENTIAL_HISTOGRAM|MEASUREMENT|CUMULATIVE_COUNTER|DELTA_COUNTER|DELTA_EXPONENTIAL_HISTOGRAM>
     mode: <ENABLED|PREVIEW>

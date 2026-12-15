@@ -370,7 +370,7 @@ type ExternalConnectionListOpts struct {
 
 func (r *ExternalConnectionListOpts) registerFlags(flags *flag.FlagSet) {
 	var emptyConnectionTypes []string
-	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - GITHUB: GitHub REST API credentials.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.  - VERCEL: A Vercel access token, scoped to a team or to a full account.  - APOLLO: An Apollo GraphOS graph API key.  - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.  - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.  - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.")
+	flags.StringSliceVar(&r.ConnectionTypes, "connection-types", emptyConnectionTypes, "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.  - GITHUB: GitHub REST API credentials.  - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.  - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.  - FIVETRAN: A Fivetran REST API key and its secret.  - VERCEL: A Vercel access token, scoped to a team or to a full account.  - APOLLO: An Apollo GraphOS graph API key.  - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.  - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.  - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.  - GITLAB: A GitLab.com access token with the read_api scope.  - FASTLY: A Fastly API token with the global:read or global scope.")
 	var emptyNames []string
 	flags.StringSliceVar(&r.Names, "names", emptyNames, "Filters results by name, where any ExternalConnection with a matching name in the given list (and matches all other filters) will be returned.")
 	var emptySlugs []string
@@ -654,6 +654,13 @@ spec:
         # Required. The Slack bot token, such as 'xoxb-...', used to post with
         # 'chat.postMessage'. The bot needs the 'chat:write' scope.
         token: <string>
+    temporal_cloud:
+        # A Temporal Cloud API key, sent as a bearer token. It reads what its
+        # identity can: metrics need a Service Account with the Metrics Read-Only
+        # role, and audit logs need the Global Administrator or Account Owner
+        # role. This field is write-only: reads return '**REDACTED**', and writing
+        # that sentinel value back preserves the stored secret.
+        api_key: <string>
     vercel:
         # A Vercel access token, sent as a bearer token. Create it at
         # vercel.com/account/tokens scoped to the team, or to your full account,

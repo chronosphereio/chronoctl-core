@@ -55,6 +55,26 @@ func (mr *MockClientServiceMockRecorder) Echo(params interface{}, opts ...interf
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Echo", reflect.TypeOf((*MockClientService)(nil).Echo), varargs...)
 }
 
+// ListMonitorMutingRules mocks base method.
+func (m *MockClientService) ListMonitorMutingRules(params *operations.ListMonitorMutingRulesParams, opts ...operations.ClientOption) (*operations.ListMonitorMutingRulesOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListMonitorMutingRules", varargs...)
+	ret0, _ := ret[0].(*operations.ListMonitorMutingRulesOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListMonitorMutingRules indicates an expected call of ListMonitorMutingRules.
+func (mr *MockClientServiceMockRecorder) ListMonitorMutingRules(params interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListMonitorMutingRules", reflect.TypeOf((*MockClientService)(nil).ListMonitorMutingRules), varargs...)
+}
+
 // ListMonitorStatuses mocks base method.
 func (m *MockClientService) ListMonitorStatuses(params *operations.ListMonitorStatusesParams, opts ...operations.ClientOption) (*operations.ListMonitorStatusesOK, error) {
 	m.ctrl.T.Helper()

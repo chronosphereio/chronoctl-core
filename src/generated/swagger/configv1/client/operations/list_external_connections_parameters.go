@@ -74,6 +74,8 @@ type ListExternalConnectionsParams struct {
 	- CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.
 	- CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.
 	- SERVICENOW: A ServiceNow instance and an OAuth client registered on it.
+	- GITLAB: A GitLab.com access token with the read_api scope.
+	- FASTLY: A Fastly API token with the global:read or global scope.
 	*/
 	ConnectionTypes []string
 

@@ -14,7 +14,7 @@ import (
 	"github.com/go-openapi/validate"
 )
 
-// RollupRuleMetricType  - CUMULATIVE_COUNTER: Alias of COUNTER.
+// RollupRuleMetricType - CUMULATIVE_COUNTER: Alias of COUNTER.
 //   - DELTA_COUNTER: Alias of DELTA.
 //
 // swagger:model RollupRuleMetricType

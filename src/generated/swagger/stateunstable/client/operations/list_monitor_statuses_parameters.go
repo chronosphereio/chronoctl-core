@@ -68,17 +68,7 @@ type ListMonitorStatusesParams struct {
 	*/
 	CollectionSlugs []string
 
-	/* IncludeSeriesStatuses.
-
-	     include_signal_statuses must be true for include_series_statuses to be true.
-	This field is deprecated.
-	*/
-	IncludeSeriesStatuses *bool
-
-	/* IncludeSignalStatuses.
-
-	   include_signal_statuses must be true for include_series_statuses to be true.
-	*/
+	// IncludeSignalStatuses.
 	IncludeSignalStatuses *bool
 
 	/* MonitorSlugs.
@@ -169,17 +159,6 @@ func (o *ListMonitorStatusesParams) SetCollectionSlugs(collectionSlugs []string)
 	o.CollectionSlugs = collectionSlugs
 }
 
-// WithIncludeSeriesStatuses adds the includeSeriesStatuses to the list monitor statuses params
-func (o *ListMonitorStatusesParams) WithIncludeSeriesStatuses(includeSeriesStatuses *bool) *ListMonitorStatusesParams {
-	o.SetIncludeSeriesStatuses(includeSeriesStatuses)
-	return o
-}
-
-// SetIncludeSeriesStatuses adds the includeSeriesStatuses to the list monitor statuses params
-func (o *ListMonitorStatusesParams) SetIncludeSeriesStatuses(includeSeriesStatuses *bool) {
-	o.IncludeSeriesStatuses = includeSeriesStatuses
-}
-
 // WithIncludeSignalStatuses adds the includeSignalStatuses to the list monitor statuses params
 func (o *ListMonitorStatusesParams) WithIncludeSignalStatuses(includeSignalStatuses *bool) *ListMonitorStatusesParams {
 	o.SetIncludeSignalStatuses(includeSignalStatuses)
@@ -251,23 +230,6 @@ func (o *ListMonitorStatusesParams) WriteToRequest(r runtime.ClientRequest, reg 
 		// query array param collection_slugs
 		if err := r.SetQueryParam("collection_slugs", joinedCollectionSlugs...); err != nil {
 			return err
-		}
-	}
-
-	if o.IncludeSeriesStatuses != nil {
-
-		// query param include_series_statuses
-		var qrIncludeSeriesStatuses bool
-
-		if o.IncludeSeriesStatuses != nil {
-			qrIncludeSeriesStatuses = *o.IncludeSeriesStatuses
-		}
-		qIncludeSeriesStatuses := swag.FormatBool(qrIncludeSeriesStatuses)
-		if qIncludeSeriesStatuses != "" {
-
-			if err := r.SetQueryParam("include_series_statuses", qIncludeSeriesStatuses); err != nil {
-				return err
-			}
 		}
 	}
 

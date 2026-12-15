@@ -63,6 +63,9 @@ type Configv1SLO struct {
 
 	// definition
 	Definition *SLODefinition `json:"definition,omitempty"`
+
+	// source system
+	SourceSystem Configv1SourceSystem `json:"source_system,omitempty"`
 }
 
 // Validate validates this configv1 SLO
@@ -90,6 +93,10 @@ func (m *Configv1SLO) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateDefinition(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateSourceSystem(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -199,6 +206,23 @@ func (m *Configv1SLO) validateDefinition(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *Configv1SLO) validateSourceSystem(formats strfmt.Registry) error {
+	if swag.IsZero(m.SourceSystem) { // not required
+		return nil
+	}
+
+	if err := m.SourceSystem.Validate(formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("source_system")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("source_system")
+		}
+		return err
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 SLO based on the context it is used
 func (m *Configv1SLO) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -224,6 +248,10 @@ func (m *Configv1SLO) ContextValidate(ctx context.Context, formats strfmt.Regist
 	}
 
 	if err := m.contextValidateDefinition(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateSourceSystem(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -330,6 +358,24 @@ func (m *Configv1SLO) contextValidateDefinition(ctx context.Context, formats str
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *Configv1SLO) contextValidateSourceSystem(ctx context.Context, formats strfmt.Registry) error {
+
+	if swag.IsZero(m.SourceSystem) { // not required
+		return nil
+	}
+
+	if err := m.SourceSystem.ContextValidate(ctx, formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("source_system")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("source_system")
+		}
+		return err
 	}
 
 	return nil

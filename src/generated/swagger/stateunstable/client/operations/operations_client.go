@@ -30,6 +30,8 @@ type ClientOption func(*runtime.ClientOperation)
 type ClientService interface {
 	Echo(params *EchoParams, opts ...ClientOption) (*EchoOK, error)
 
+	ListMonitorMutingRules(params *ListMonitorMutingRulesParams, opts ...ClientOption) (*ListMonitorMutingRulesOK, error)
+
 	ListMonitorStatuses(params *ListMonitorStatusesParams, opts ...ClientOption) (*ListMonitorStatusesOK, error)
 
 	ListTestNotificationRecipients(params *ListTestNotificationRecipientsParams, opts ...ClientOption) (*ListTestNotificationRecipientsOK, error)
@@ -73,6 +75,57 @@ func (a *Client) Echo(params *EchoParams, opts ...ClientOption) (*EchoOK, error)
 	}
 	// unexpected success response
 	unexpectedSuccess := result.(*EchoDefault)
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+/*
+	ListMonitorMutingRules Lists the muting rules that apply to each monitor. Rules are judged from the
+
+monitor's configuration, so the answer does not depend on the monitor firing;
+rules muting the monitor right now are included too. Limits:
+  - PARTIAL means the rule could mute, judged from configuration alone; it may
+    never match a real alert.
+  - muting_firing_monitor is only true when every firing alert is muted.
+  - Graphite, logging and unparseable queries have no known series labels, so
+    any matcher on a series label makes the rule PARTIAL.
+  - Labels starting with `__` are treated as data-dependent, so a rule
+    matching on them is at best PARTIAL.
+  - Rules that have not started are returned with currently_muting false;
+    expired rules are not returned.
+  - Rules match monitors by labels; a rule matching a monitor's name stops
+    matching when the monitor is renamed.
+*/
+func (a *Client) ListMonitorMutingRules(params *ListMonitorMutingRulesParams, opts ...ClientOption) (*ListMonitorMutingRulesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewListMonitorMutingRulesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "ListMonitorMutingRules",
+		Method:             "GET",
+		PathPattern:        "/api/unstable/state/monitor-muting-rules",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http"},
+		Params:             params,
+		Reader:             &ListMonitorMutingRulesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*ListMonitorMutingRulesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	unexpectedSuccess := result.(*ListMonitorMutingRulesDefault)
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
