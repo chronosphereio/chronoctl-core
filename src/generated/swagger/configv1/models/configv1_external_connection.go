@@ -103,6 +103,9 @@ type Configv1ExternalConnection struct {
 
 	// gitlab
 	Gitlab *ExternalConnectionGitlabConfig `json:"gitlab,omitempty"`
+
+	// fastly
+	Fastly *ExternalConnectionFastlyConfig `json:"fastly,omitempty"`
 }
 
 // Validate validates this configv1 external connection
@@ -206,6 +209,10 @@ func (m *Configv1ExternalConnection) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateGitlab(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateFastly(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -676,6 +683,25 @@ func (m *Configv1ExternalConnection) validateGitlab(formats strfmt.Registry) err
 	return nil
 }
 
+func (m *Configv1ExternalConnection) validateFastly(formats strfmt.Registry) error {
+	if swag.IsZero(m.Fastly) { // not required
+		return nil
+	}
+
+	if m.Fastly != nil {
+		if err := m.Fastly.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fastly")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fastly")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this configv1 external connection based on the context it is used
 func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -777,6 +803,10 @@ func (m *Configv1ExternalConnection) ContextValidate(ctx context.Context, format
 	}
 
 	if err := m.contextValidateGitlab(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateFastly(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1279,6 +1309,27 @@ func (m *Configv1ExternalConnection) contextValidateGitlab(ctx context.Context, 
 				return ve.ValidateName("gitlab")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("gitlab")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Configv1ExternalConnection) contextValidateFastly(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Fastly != nil {
+
+		if swag.IsZero(m.Fastly) { // not required
+			return nil
+		}
+
+		if err := m.Fastly.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("fastly")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("fastly")
 			}
 			return err
 		}
