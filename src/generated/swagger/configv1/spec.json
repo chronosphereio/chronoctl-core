@@ -11889,7 +11889,7 @@
           },
           {
             "collectionFormat": "multi",
-            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - GITHUB: GitHub REST API credentials.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.\n - VERCEL: A Vercel access token, scoped to a team or to a full account.\n - APOLLO: An Apollo GraphOS graph API key.\n - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.\n - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.\n - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.\n - GITLAB: A GitLab.com access token with the read_api scope.\n - FASTLY: A Fastly API token with the global:read or global scope.",
+            "description": "- SALESFORCE: Salesforce org credentials for the OAuth 2.0 client credentials flow.\n - GITHUB: GitHub REST API credentials.\n - BLAZEMETER: A BlazeMeter Performance Testing API (v4) key.\n - BLAZEMETER_API_MONITORING: A BlazeMeter API Monitoring (formerly Runscope) access token.\n - FIVETRAN: A Fivetran REST API key and its secret.\n - VERCEL: A Vercel access token, scoped to a team or to a full account.\n - APOLLO: An Apollo GraphOS graph API key.\n - CONFLUENT_CLOUD: A Confluent Cloud API key and its secret.\n - CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.\n - SERVICENOW: A ServiceNow instance and an OAuth client registered on it.\n - GITLAB: A GitLab.com access token with the read_api scope.\n - TEMPORAL_CLOUD: A Temporal Cloud API key.\n - FASTLY: A Fastly API token with the global:read or global scope.",
             "in": "query",
             "items": {
               "enum": [
@@ -11916,6 +11916,7 @@
                 "CLICKHOUSE_CLOUD",
                 "SERVICENOW",
                 "GITLAB",
+                "TEMPORAL_CLOUD",
                 "FASTLY"
               ],
               "type": "string"
