@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v1.40.0
+
 ### Added
 * Add `vercel` config to `v1/config/ExternalConnection`, which holds a Vercel access token, and the `VERCEL` value to the `--connection-types` filter of `external-connections list`.
 * Add `apollo` config to `v1/config/ExternalConnection`, which holds an Apollo GraphOS graph API key, and the `APOLLO` value to the `--connection-types` filter of `external-connections list`.
