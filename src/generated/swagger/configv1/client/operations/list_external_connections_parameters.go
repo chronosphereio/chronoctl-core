@@ -75,6 +75,7 @@ type ListExternalConnectionsParams struct {
 	- CLICKHOUSE_CLOUD: A ClickHouse Cloud API key ID and its secret.
 	- SERVICENOW: A ServiceNow instance and an OAuth client registered on it.
 	- GITLAB: A GitLab.com access token with the read_api scope.
+	- TEMPORAL_CLOUD: A Temporal Cloud API key.
 	- FASTLY: A Fastly API token with the global:read or global scope.
 	*/
 	ConnectionTypes []string
