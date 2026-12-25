@@ -31,7 +31,7 @@ var (
 	// isJSONRegexp determines if a string might be a JSON object.
 	isJSONRegexp = regexp.MustCompile(`^\s*({|\[)`)
 
-	// isJSONRegexp determines if a string might be a JSON object.
+	// isJSONArrayRegexp determines if a string might be a JSON array.
 	isJSONArrayRegexp = regexp.MustCompile(`^\s*(\[)`)
 
 	// yamlDocSuffix matches the strings ending with an empty document.
@@ -158,7 +158,7 @@ func convertJSONToJSONL(data []byte) ([]byte, error) {
 }
 
 // newJSONDecoder returns a decoder to unmarshal the given JSON data.
-// The decoer wraps a json.Decoder, including line numbers in syntax parsing errors.
+// The decoder wraps a json.Decoder, including line numbers in syntax parsing errors.
 func newJSONDecoder(data []byte) *jsonDecoder {
 	return &jsonDecoder{
 		data:    data,

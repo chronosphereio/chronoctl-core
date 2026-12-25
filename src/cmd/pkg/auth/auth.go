@@ -83,7 +83,7 @@ func (o *loginOpts) addFlags(cmd *cobra.Command) {
 	cmd.Flags().StringVar(&o.orgName, "org-name", "", "The name of your team's Chronosphere organization. Defaults to "+env.ChronosphereOrgNameKey+" environment variable.")
 	cmd.Flags().StringVar(&o.loginPath, loginPathFlag, defaultLoginPath, "the path to the org's chronoctl login page")
 	cmd.Flags().MarkHidden(loginPathFlag) //nolint:errcheck
-	cmd.Flags().BoolVar(&o.skipSetDefaultOrg, "skip-set-default-org", false, "When true, will not the current org as default for future commands")
+	cmd.Flags().BoolVar(&o.skipSetDefaultOrg, "skip-set-default-org", false, "When true, will not set the current org as default for future commands")
 }
 
 // browserOpenFunc is used to set the function that will be run to open the browser. Useful for testing with a fake browser.

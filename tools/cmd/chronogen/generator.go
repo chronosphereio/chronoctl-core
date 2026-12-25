@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// package main is the entrypoint for the chronocgen utility. This utility
+// package main is the entrypoint for the chronogen utility. This utility
 // takes a CLI spec based on a swagger spec and generates CLI commands
 // for interacting with the Chronosphere API.
 package main
@@ -174,7 +174,7 @@ func generate(pkgName string, spec *clispec.Spec) ([]generatedFile, error) {
 		// Basically what's going on is both classic dashboards and grafana dashboards use
 		// the same underlying ref: configv1GrafanaDashboard. The scaffold comments come
 		// from the spec comments, aka what's on configv1GrafanaDashboard so as a result
-		// its references GrafanaDashboard.
+		// it references GrafanaDashboard.
 		if e.Name == "classic-dashboards" {
 			scaffoldYAML = strings.ReplaceAll(scaffoldYAML, "GrafanaDashboard", "ClassicDashboard")
 		}
